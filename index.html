@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>Globy</title>
+
+  <link
+    rel="icon"
+    type="image/png"
+    href="icon1.png"
+  >
+
+  <link
+    rel="stylesheet"
+    href="style.css"
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+</head>
+
+<body>
+
+  <!-- BACKGROUND -->
+  <div class="bg"></div>
+
+  <!-- MENU -->
+  <div class="top-menu">
+
+    <button
+      class="menu-icon"
+      onclick="toggleMenu()"
+    >
+      ☰
+    </button>
+
+    <div
+      class="menu-dropdown"
+      id="menuDropdown"
+    >
+
+      <div
+        class="menu-item"
+        onclick="showRegion('europe')"
+      >
+        Europe Countries
+      </div>
+
+      <div
+        class="menu-item"
+        onclick="showRegion('northAmerica')"
+      >
+        North America Countries
+      </div>
+
+      <div
+        class="menu-item"
+        onclick="showRegion('middleEast')"
+      >
+        Middle East Countries
+      </div>
+
+      <div
+        class="menu-item"
+        onclick="showRegion('latinAmerica')"
+      >
+        Latin America Countries
+      </div>
+
+      <div
+        class="menu-item"
+        onclick="showRegion('africa')"
+      >
+        Africa Countries
+      </div>
+
+      <div
+        class="menu-item"
+        onclick="showRegion('asia')"
+      >
+        Asia Countries
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- HERO -->
+  <header class="header">
+
+    <div class="hero-chip">
+      Global Country Intelligence
+    </div>
+
+    <h1 class="main-title">
+      Globy
+    </h1>
+
+    <p class="sub-title">
+      Instant domain, country and dialing code lookup.
+    </p>
+
+  </header>
+
+  <!-- MAIN -->
+  <main class="container">
+
+    <!-- DOMAIN -->
+    <section
+      class="card"
+      data-label="DOMAIN LOOKUP"
+    >
+
+      <h2>
+        Domain ↔ Country
+      </h2>
+
+      <input
+        id="domainInput"
+        placeholder="Search .in or India"
+        oninput="domainSuggest()"
+      >
+
+      <div
+        id="domainOutput"
+        class="output"
+      ></div>
+
+    </section>
+
+    <!-- PHONE -->
+    <section
+      class="card"
+      data-label="PHONE LOOKUP"
+    >
+
+      <h2>
+        Code ↔ Country
+      </h2>
+
+      <input
+        id="phoneInput"
+        placeholder="Search 91 or India"
+        oninput="phoneSuggest()"
+      >
+
+      <div
+        id="phoneOutput"
+        class="output"
+      ></div>
+
+    </section>
+
+  </main>
+
+  <!-- REGION OVERLAY -->
+  <div
+    id="regionOverlay"
+    class="region-overlay"
+    style="display:none;"
+  >
+
+    <div class="region-box">
+
+      <div class="region-top">
+
+        <button
+          class="back-btn"
+          onclick="closeRegion()"
+        >
+          ← Back
+        </button>
+
+        <button
+          class="copy-btn"
+          id="copyBtn"
+          onclick="copyRegionData()"
+        >
+          Copy for Excel
+        </button>
+
+      </div>
+
+      <div class="table-wrapper">
+
+        <table class="region-table">
+
+          <thead>
+
+            <tr>
+              <th>Country</th>
+              <th>Domain</th>
+            </tr>
+
+          </thead>
+
+          <tbody id="regionTableBody">
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <footer class="footer">
+
+    <div class="developer-credit">
+        Designed by <span>Nagaraj</span>
+    </div>
+
+</footer>
+
+  <script src="countries.js"></script>
+  <script src="regions.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>
